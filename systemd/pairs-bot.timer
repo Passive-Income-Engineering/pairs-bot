@@ -1,0 +1,11 @@
+[Unit]
+Description=Run Cointegration Pairs Bot every 5 minutes
+
+[Timer]
+OnBootSec=5min
+OnUnitActiveSec=5min
+Unit=pairs-bot.service
+Persistent=true
+
+[Install]
+WantedBy=timers.target

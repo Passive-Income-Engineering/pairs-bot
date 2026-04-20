@@ -1,0 +1,6 @@
+ccxt>=4.5.0
+numpy>=2.0.0
+pandas>=2.2.0
+python-dotenv>=1.0.0
+requests>=2.32.0
+statsmodels>=0.14.0

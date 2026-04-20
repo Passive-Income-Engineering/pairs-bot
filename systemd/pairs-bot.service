@@ -1,0 +1,20 @@
+[Unit]
+Description=Cointegration Pairs Trading Bot (one-shot, scheduled by pairs-bot.timer)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+# Replace with the OS user you want the bot to run as.
+User=%USER%
+# Absolute path to your local clone of this repo.
+WorkingDirectory=%REPO_DIR%
+# .env lives next to the scripts by default; change if you keep it elsewhere.
+EnvironmentFile=%REPO_DIR%/.env
+# Use the python from the venv you installed requirements.txt into.
+ExecStart=%REPO_DIR%/venv/bin/python -u pairs_bot.py
+# Entry polling can hold the process for ~30s per pair waiting for maker fills.
+# 300s leaves headroom for MAX_OPEN_PAIRS entries + scan + reconcile.
+TimeoutStartSec=300
+StandardOutput=append:%REPO_DIR%/pairs_bot_daemon.log
+StandardError=append:%REPO_DIR%/pairs_bot_daemon.log
